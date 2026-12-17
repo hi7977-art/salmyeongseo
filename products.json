@@ -160,10 +160,11 @@
     {
       "no": "010",
       "id": "keycap",
-      "title": "루미오 크리스마스 키캡 키보드 클리커 키링 9구",
-      "hook": "누르면 딸깍, 불까지 켜지는 크리스마스 키캡 9구",
+      "title": "루미오 크리스마스 키캡 키보드 클리커 키링 24구",
+      "hook": "누르면 딸깍, 불까지 켜지는 크리스마스 키캡 24구",
       "tags": [
         "크리스마스",
+        "24구",
         "키캡키링",
         "딸깍이",
         "클리커",
@@ -172,6 +173,23 @@
       ],
       "img": "thumbs/keycap.webp",
       "url": "https://link.coupang.com/a/jyRNPAVAnQ",
+      "video": ""
+    },
+    {
+      "no": "011",
+      "id": "diffuser",
+      "title": "코코도르 크리스마스 디퓨저 레드솔방울트리 200ml",
+      "hook": "솔방울 트리 + 빨간 열매, 꽂아두면 크리스마스",
+      "tags": [
+        "디퓨저",
+        "크리스마스",
+        "코코도르",
+        "인테리어소품",
+        "집들이선물",
+        "선물추천"
+      ],
+      "img": "thumbs/diffuser.webp",
+      "url": "https://link.coupang.com/a/jyRRHaWy5Y",
       "video": ""
     }
   ]
