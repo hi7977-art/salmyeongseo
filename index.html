@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>살명서 | 영상 속 꿀템, 번호로 바로 찾기</title>
+<meta name="description" content="살명서 쇼츠에 나온 꿀템을 번호(#001~#006)로 바로 찾아 쿠팡에서 확인하세요. 영상에서 본 번호를 그대로 입력하면 끝.">
+<meta name="theme-color" content="#fffaf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="살명서 — 영상 속 꿀템, 번호로 바로 찾기">
+<meta property="og:description" content="영상에서 본 번호를 그대로 입력하세요. 예) 002, 케요네즈">
+<meta property="og:url" content="https://hi7977-art.github.io/salmyeongseo/">
+<meta property="og:image" content="https://hi7977-art.github.io/salmyeongseo/thumbs/shield.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f04a1e'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' font-family='-apple-system,sans-serif' fill='%23fff' text-anchor='middle'%3E%EC%82%B4%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fffaf5;
+    --bg-soft:#fff3e9;
+    --card:#ffffff;
+    --ink:#1b1410;
+    --ink-2:#5a4c42;
+    --muted:#8b7b6f;
+    --line:#efe1d5;
+    --accent:#d93a12;
+    --cta-1:#f1571f;
+    --cta-2:#d93a12;
+    --mark:#ffe27a;
+    --shadow:0 1px 2px rgba(64,32,12,.05), 0 8px 24px -12px rgba(64,32,12,.18);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17120f;
+      --bg-soft:#211915;
+      --card:#221a16;
+      --ink:#fbf3ec;
+      --ink-2:#d8c8bb;
+      --muted:#a89688;
+      --line:#342821;
+      --accent:#ff7d52;
+      --mark:#7a5c00;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.8);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 18px}
+
+  /* ── header ─────────────────────────────── */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 100% 0%, var(--bg-soft) 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    padding:calc(env(safe-area-inset-top) + 22px) 0 6px;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{
+    display:inline-grid;place-items:center;
+    width:34px;height:34px;border-radius:11px;
+    background:var(--accent);color:#fff;
+    font-weight:800;font-size:17px;letter-spacing:-.02em;
+    box-shadow:0 4px 12px -4px rgba(240,74,30,.6);
+  }
+  .brand-txt{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.03em}
+  .handle{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .yt{
+    margin-left:auto;flex:none;
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);
+    text-decoration:none;border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;background:var(--card);
+  }
+  .yt:active{transform:scale(.97)}
+  h1{
+    margin:20px 0 6px;
+    font-size:clamp(26px,7.6vw,34px);
+    line-height:1.22;letter-spacing:-.045em;font-weight:850;
+  }
+  h1 .hl{color:var(--accent)}
+  .lede{margin:0 0 18px;color:var(--ink-2);font-size:14.5px;letter-spacing:-.01em}
+  .lede b{font-weight:700;color:var(--ink)}
+
+  /* ── search ─────────────────────────────── */
+  .searchwrap{padding-top:4px}
+  .searchbar{
+    position:sticky;top:0;z-index:30;
+    padding:10px 0 12px;
+    background:var(--bg);
+    background:rgba(255,250,245,.88);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    backdrop-filter:saturate(160%) blur(12px);
+    margin:0 -2px;padding-left:2px;padding-right:2px;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .searchbar.stuck{border-bottom-color:var(--line);box-shadow:0 8px 20px -18px rgba(0,0,0,.5)}
+  @media (prefers-color-scheme: dark){ .searchbar{background:rgba(23,18,15,.86)} }
+  .field{
+    display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:0 12px;height:52px;
+    box-shadow:var(--shadow);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,58,18,.15)}
+  .field svg{flex:none;color:var(--muted)}
+  #q{
+    flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;
+    font:inherit;font-size:16px;color:var(--ink);letter-spacing:-.01em;
+    -webkit-appearance:none;appearance:none;
+  }
+  #q::placeholder{color:var(--muted);font-size:15px}
+  #q::-webkit-search-cancel-button{display:none}
+  .clear{
+    flex:none;display:none;place-items:center;
+    width:26px;height:26px;border-radius:50%;border:0;
+    background:var(--line);color:var(--ink-2);cursor:pointer;padding:0;
+  }
+  .clear[data-on="1"]{display:grid}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+    padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+  /* ── list ───────────────────────────────── */
+  main{padding-bottom:8px}
+  .meta{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--muted);font-size:12.5px;font-weight:600}
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+  .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  @media (min-width:600px){ .list{grid-template-columns:1fr 1fr;gap:14px} }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px;box-shadow:var(--shadow);
+    scroll-margin-top:124px;
+    transition:box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .card[hidden]{display:none}
+  .top{display:flex;gap:12px;align-items:flex-start}
+  .thumb{
+    flex:none;width:86px;height:86px;border-radius:14px;object-fit:cover;
+    background:var(--bg-soft);display:block;
+  }
+  .body{min-width:0;flex:1}
+  .num{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+    color:var(--accent);background:rgba(217,58,18,.1);
+    padding:2px 7px;border-radius:7px;font-variant-numeric:tabular-nums;
+    margin-bottom:5px;
+  }
+  .title{margin:0;font-size:15.5px;font-weight:750;line-height:1.35;letter-spacing:-.025em}
+  .hook{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.4;letter-spacing:-.01em}
+  mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .buy{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:46px;border-radius:14px;text-decoration:none;
+    background:linear-gradient(180deg,var(--cta-1),var(--cta-2));
+    color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;
+    box-shadow:0 6px 16px -8px rgba(217,58,18,.85);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .buy:active{transform:scale(.98);filter:brightness(.97)}
+  .vid{
+    flex:none;display:grid;place-items:center;width:46px;height:46px;
+    border-radius:14px;border:1px solid var(--line);background:var(--bg);
+    color:var(--ink-2);text-decoration:none;
+  }
+  .vid:active{transform:scale(.96)}
+  .flash{animation:flash 1.5s ease}
+  @keyframes flash{
+    0%,55%{border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,58,18,.18)}
+    100%{border-color:var(--line)}
+  }
+
+  .empty{
+    text-align:center;padding:44px 16px;color:var(--muted);
+    border:1px dashed var(--line);border-radius:var(--radius);margin-top:4px;
+  }
+  .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px;letter-spacing:-.02em}
+  .empty a{color:var(--accent);font-weight:700;text-decoration:none}
+  .empty[hidden]{display:none}
+
+  /* ── footer ─────────────────────────────── */
+  footer{
+    margin-top:26px;padding:22px 0 calc(env(safe-area-inset-bottom) + 30px);
+    border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65;
+  }
+  footer .dis{color:var(--ink-2)}
+  footer .sig{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  footer .sig a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+  @media (hover:hover){ .card:hover{transform:translateY(-1px)} .buy:hover{filter:brightness(1.04)} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">살</span>
+      <span class="brand-txt">
+        <span class="brand-name">살명서</span>
+        <span class="handle">@salmyeongseo</span>
+      </span>
+      <a class="yt" href="https://www.youtube.com/@salmyeongseo" target="_blank" rel="noopener">
+        유튜브 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <h1>영상 속 꿀템,<br><span class="hl">번호로</span> 바로 찾기</h1>
+    <p class="lede">영상에서 본 번호를 그대로 입력하세요. <b>예) 002, 케요네즈</b></p>
+  </div>
+</header>
+
+<div class="searchwrap">
+  <div class="wrap">
+    <div class="searchbar" id="bar">
+      <div class="field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="번호나 상품 이름을 입력하세요" aria-label="상품 번호 또는 이름 검색" enterkeyhint="search">
+        <button class="clear" id="clear" type="button" aria-label="검색어 지우기">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="번호 바로가기"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="meta">
+      <span id="count" aria-live="polite">전체 0개</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span id="updated"></span>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden>
+      <strong>아직 그 번호의 상품이 없어요</strong>
+      새 영상이 올라오면 이 페이지에 번호가 추가됩니다.<br>
+      <a href="https://www.youtube.com/@salmyeongseo" target="_blank" rel="noopener">살명서 채널에서 확인하기 ↗</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="dis">쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="sig">
+      <span>살명서 · @salmyeongseo</span>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@salmyeongseo" target="_blank" rel="noopener">유튜브 채널</a>
+      <span aria-hidden="true">·</span>
+      <span>제품 정보와 가격은 쿠팡 판매 페이지 기준입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ────────────────────────────────────────────
+     상품 데이터 (원본: products.json)
+     새 영상이 올라오면 products.json 배열 맨 뒤에
+     {"no":"007", "id":"...", "title":"...", "hook":"...",
+      "tags":["..."], "img":"thumbs/....webp",
+      "url":"https://link.coupang.com/a/...", "video":"https://youtube.com/shorts/..."}
+     한 덩어리만 추가하면 페이지·검색·번호칩에 자동 반영됩니다.
+     아래 FALLBACK은 파일을 직접 열었을 때(fetch 불가) 쓰는 사본입니다.
+     ──────────────────────────────────────────── -->
+<script id="fallback-data" type="application/json">
+{"updated":"2026-12-18","products":[
+{"no":"001","id":"shield","title":"쉴트 휴대용 호신용품 세트","hook":"밤길 필수템 · 130dB 경보기 + 캡사이신 스프레이","tags":["호신용품","경보기","밤길","캡사이신","스프레이","쉴트"],"img":"thumbs/shield.webp","url":"https://link.coupang.com/a/jyJMWghS6C","video":"https://youtube.com/shorts/h-SdUNIJi2g"},
+{"no":"002","id":"thomy","title":"토미소스 케찹마요네즈 튜브형 200g (케요네즈)","hook":"짤 때마다 케첩+마요가 한 줄로!","tags":["케찹","마요네즈","케요네즈","소스","토미소스","감자튀김"],"img":"thumbs/thomy.webp","url":"https://link.coupang.com/a/jyJ7HZaPPE","video":"https://youtube.com/shorts/ECLaYRVW3wM"},
+{"no":"003","id":"calf","title":"귀여운 하이랜드 송아지 인형 (달리는 소)","hook":"흔들면 막 달리는 인형","tags":["인형","송아지","하이랜드","플러시","장난감","달리는소"],"img":"thumbs/calf.webp","url":"https://link.coupang.com/a/jyKXr3NfoW","video":"https://youtube.com/shorts/f38eaqxn220"},
+{"no":"004","id":"aqua","title":"아쿠아매직 물속친구들 만들기 플레이 세트","hook":"물에 흔들면 말랑이 캐릭터가 쏙!","tags":["아쿠아매직","말랑이","물놀이","만들기","키즈","장난감"],"img":"thumbs/aqua.webp","url":"https://link.coupang.com/a/jyK2hHeH5E","video":"https://youtube.com/shorts/SWH9naaqbfM"},
+{"no":"005","id":"popcorn","title":"동아 팝콘칼라펜 5색","hook":"드라이기 열 가하면 팝콘처럼 몽글몽글","tags":["팝콘펜","칼라펜","동아","다꾸","문구","팝콘칼라펜"],"img":"thumbs/popcorn.webp","url":"https://link.coupang.com/a/jyK4RQhbd6","video":"https://youtube.com/shorts/GzrF68REYK8"},
+{"no":"006","id":"dome","title":"원조 난방 수면돔 1인용 접이식 난방텐트","hook":"침대 위 보온 돔, 보일러 절약 꿀템","tags":["수면돔","난방텐트","보온","겨울","1인용","접이식"],"img":"thumbs/dome.webp","url":"https://link.coupang.com/a/jyLemAj8Wy","video":"https://youtube.com/shorts/Fxxb6FQjHRQ"}
+]}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var listEl  = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var countEl = document.getElementById('count');
+  var updEl   = document.getElementById('updated');
+  var qEl     = document.getElementById('q');
+  var clearEl = document.getElementById('clear');
+  var chipsEl = document.getElementById('chips');
+  var barEl   = document.getElementById('bar');
+
+  var items = [];
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(s){ return String(s).toLowerCase().replace(/[\s#·\-_()]/g, ''); }
+
+  function highlight(text, q){
+    if(!q) return esc(text);
+    var t = String(text);
+    var idx = t.toLowerCase().replace(/\s+/g,' ').indexOf(q);
+    // 띄어쓰기를 무시한 느슨한 강조: 첫 글자 위치를 찾아 원문에서 매칭 구간을 계산
+    if(idx < 0){
+      var nt = norm(t), nq = norm(q);
+      var ni = nt.indexOf(nq);
+      if(ni < 0) return esc(text);
+      // 정규화 인덱스를 원문 인덱스로 환산
+      var count = 0, start = -1, end = t.length;
+      for(var i=0;i<t.length;i++){
+        if(/[\s#·\-_()]/.test(t[i])) continue;
+        if(count === ni) start = i;
+        if(count === ni + nq.length){ end = i; break; }
+        count++;
+      }
+      if(start < 0) return esc(text);
+      return esc(t.slice(0,start)) + '<mark>' + esc(t.slice(start,end)) + '</mark>' + esc(t.slice(end));
+    }
+    return esc(t.slice(0,idx)) + '<mark>' + esc(t.slice(idx, idx+q.length)) + '</mark>' + esc(t.slice(idx+q.length));
+  }
+
+  function makeCard(p){
+    var li = document.createElement('li');
+    li.className = 'card';
+    li.id = 'p' + p.no;
+    li.innerHTML =
+      '<div class="top">' +
+        '<img class="thumb" src="' + esc(p.img) + '" alt="" width="86" height="86" loading="lazy" decoding="async">' +
+        '<div class="body">' +
+          '<span class="num">#' + esc(p.no) + '</span>' +
+          '<h2 class="title"></h2>' +
+          '<p class="hook"></p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="actions">' +
+        '<a class="buy" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener nofollow">' +
+          '쿠팡에서 보기 <span aria-hidden="true">↗</span>' +
+        '</a>' +
+        (p.video
+          ? '<a class="vid" href="' + esc(p.video) + '" target="_blank" rel="noopener" aria-label="#' + esc(p.no) + ' 영상 보기" title="영상 보기">' +
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>' +
+            '</a>'
+          : '') +
+      '</div>';
+    return {el:li, p:p, title:li.querySelector('.title'), hook:li.querySelector('.hook')};
+  }
+
+  function render(payload){
+    var data = payload.products || [];
+    items = [];
+    listEl.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    data.forEach(function(p){
+      var it = makeCard(p);
+      items.push(it);
+      frag.appendChild(it.el);
+    });
+    listEl.appendChild(frag);
+
+    // 번호 칩
+    chipsEl.innerHTML = '';
+    data.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = '#' + p.no;
+      b.dataset.no = p.no;
+      b.addEventListener('click', function(){ jumpTo(p.no); });
+      chipsEl.appendChild(b);
+    });
+
+    if(updEl) updEl.textContent = payload.updated ? payload.updated + ' 기준' : '';
+    apply();
+  }
+
+  function query(){ return qEl.value.trim().replace(/^#/, ''); }
+
+  function apply(){
+    var q = query();
+    var nq = norm(q);
+    var shown = 0;
+
+    items.forEach(function(it){
+      var p = it.p;
+      var hit;
+      if(!q){
+        hit = true;
+      } else if(/^\d+$/.test(q)){
+        var padded = q.length < 3 ? ('00' + q).slice(-3) : q;
+        hit = p.no.indexOf(padded) === 0;
+      } else {
+        var hay = norm(p.no + ' ' + p.title + ' ' + p.hook + ' ' + (p.tags || []).join(' '));
+        hit = nq !== '' && hay.indexOf(nq) !== -1;
+      }
+      it.el.hidden = !hit;
+      if(hit){
+        shown++;
+        it.title.innerHTML = highlight(p.title, /^\d+$/.test(q) ? '' : q);
+        it.hook.innerHTML  = highlight(p.hook,  /^\d+$/.test(q) ? '' : q);
+      }
+    });
+
+    countEl.textContent = q ? '검색 결과 ' + shown + '개' : '전체 ' + shown + '개';
+    emptyEl.hidden = shown !== 0;
+
+    var qno = /^\d+$/.test(q) ? (q.length < 3 ? ('00' + q).slice(-3) : q) : '';
+    Array.prototype.forEach.call(chipsEl.children, function(c){
+      var on = q !== '' && (norm(c.textContent) === norm(q) || norm(c.textContent) === qno);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    clearEl.dataset.on = q ? '1' : '0';
+  }
+
+  function jumpTo(no){
+    qEl.value = '';
+    apply();
+    var el = document.getElementById('p' + no);
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function(){ el.classList.remove('flash'); }, 1600);
+  }
+
+  // 이벤트
+  var t = null;
+  qEl.addEventListener('input', function(){
+    clearTimeout(t);
+    t = setTimeout(apply, 40);
+  });
+  qEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var first = items.filter(function(it){ return !it.el.hidden; })[0];
+      if(first) first.el.scrollIntoView({behavior:'smooth', block:'start'});
+      qEl.blur();
+    }
+    if(e.key === 'Escape'){ qEl.value = ''; apply(); qEl.blur(); }
+  });
+  clearEl.addEventListener('click', function(){ qEl.value = ''; apply(); qEl.focus(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== qEl){ e.preventDefault(); qEl.focus(); }
+  });
+  window.addEventListener('scroll', function(){
+    barEl.classList.toggle('stuck', barEl.getBoundingClientRect().top <= 0);
+  }, {passive:true});
+
+  // 데이터 로드: products.json 우선, 실패하면 내장 사본
+  function boot(){
+    var fallback = {updated:'', products:[]};
+    try { fallback = JSON.parse(document.getElementById('fallback-data').textContent); } catch(e){}
+    var renderWith = function(d){
+      var list = (d && Array.isArray(d.products)) ? d.products : [];
+      list.sort(function(a,b){ return String(a.no).localeCompare(String(b.no)); });
+      render({updated: d.updated || '', products: list});
+      var h = (location.hash || '').replace('#', '').trim();
+      if(h){
+        var m = /^(?:p)?(\d{1,3})$/.exec(h);
+        if(m){ jumpTo(('00' + m[1]).slice(-3)); }
+      }
+    };
+    if(location.protocol === 'file:'){ renderWith(fallback); return; }
+    fetch('products.json', {cache:'no-cache'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ renderWith(d && d.products && d.products.length ? d : fallback); })
+      .catch(function(){ renderWith(fallback); });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
